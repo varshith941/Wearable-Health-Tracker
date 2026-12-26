@@ -1,0 +1,92 @@
+
+{
+  "version": 1,
+  "author": "Wearable Health Tracker",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 180,
+      "left": 200,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-ssd1306",
+      "id": "oled",
+      "top": -30,
+      "left": 280,
+      "attrs": {
+        "i2cAddress": "0x3c"
+      }
+    },
+    {
+      "type": "wokwi-mpu6050",
+      "id": "mpu",
+      "top": -30,
+      "left": 500,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-ds18b20",
+      "id": "temp",
+      "top": 250,
+      "left": 570,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 330,
+      "left": 470,
+      "rotate": 90,
+      "attrs": {
+        "value": "4.7k"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": -40,
+      "left": 30,
+      "attrs": {
+        "value": "512"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot2",
+      "top": -40,
+      "left": 150,
+      "attrs": {
+        "value": "512"
+      }
+    }
+  ],
+  "connections": [
+    ["uno:5V", "oled:VIN", "red", []],
+    ["uno:GND.1", "oled:GND", "black", []],
+    ["uno:A4", "oled:DATA", "green", []],
+    ["uno:A5", "oled:CLK", "blue", []],
+
+    ["uno:5V", "mpu:VCC", "red", []],
+    ["uno:GND.1", "mpu:GND", "black", []],
+    ["uno:A4", "mpu:SDA", "green", []],
+    ["uno:A5", "mpu:SCL", "blue", []],
+
+    ["uno:5V", "temp:VCC", "red", []],
+    ["uno:GND.1", "temp:GND", "black", []],
+    ["uno:2", "temp:DQ", "orange", []],
+    ["temp:DQ", "r1:1", "green", []],
+    ["r1:2", "uno:5V", "red", []],
+
+    ["uno:5V", "pot1:VCC", "red", []],
+    ["uno:GND.1", "pot1:GND", "black", []],
+    ["uno:A0", "pot1:SIG", "yellow", []],
+
+    ["uno:5V", "pot2:VCC", "red", []],
+    ["uno:GND.1", "pot2:GND", "black", []],
+    ["uno:A1", "pot2:SIG", "purple", []]
+  ],
+  "dependencies": {}
+}
